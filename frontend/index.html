@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudrai - Bharatanatyam Mudra Recognition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="brand-logo">मुद्रै</span>
+                <span class="brand-name">Mudrai</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/upload.html">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/quiz.html">Quiz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/todays_mudra.html">Today's Mudra</a>
+                    </li>
+                    <li class="nav-item" id="favoritesNav" style="display: none;">
+                        <a class="nav-link" href="pages/favorites.html">Favorites</a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link btn-nav-cta" href="pages/login.html">Login</a>
+                    </li>
+                    <li class="nav-item" id="userNav" style="display: none;">
+                        <a class="nav-link" href="#" id="logoutBtn">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+                    <h1 class="hero-title">Identify and Learn Bharatanatyam Mudras with AI</h1>
+                    <p class="hero-subtitle">Experience the beauty of Indian classical dance through artificial intelligence. Upload a hand gesture and discover its meaning instantly.</p>
+                    <div class="hero-cta">
+                        <a href="pages/upload.html" class="btn btn-primary btn-lg me-3 mb-3">Upload a Mudra</a>
+                        <a href="pages/todays_mudra.html" class="btn btn-outline-primary btn-lg mb-3">Learn Today's Mudra</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-container">
+                        <div class="hero-image-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 400" fill="none">
+                                <circle cx="200" cy="200" r="180" fill="#FFF5E6" stroke="#E67E22" stroke-width="3"/>
+                                <path d="M 200 100 Q 250 150 200 200 Q 150 150 200 100" fill="#FF9933" opacity="0.7"/>
+                                <path d="M 200 200 Q 250 250 200 300 Q 150 250 200 200" fill="#6A1B9A" opacity="0.7"/>
+                                <circle cx="200" cy="200" r="20" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title mb-5">Explore Mudrai</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">📸</div>
+                            <h3 class="card-title h5 mb-3">AI Recognition</h3>
+                            <p class="card-text">Upload an image and let our AI identify the mudra with high accuracy and detailed explanations.</p>
+                            <a href="pages/upload.html" class="btn btn-sm btn-outline-primary mt-3">Try Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">📚</div>
+                            <h3 class="card-title h5 mb-3">Daily Learning</h3>
+                            <p class="card-text">Learn a new mudra every day with detailed meanings, context, and cultural significance.</p>
+                            <a href="pages/todays_mudra.html" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="card-title h5 mb-3">Test Knowledge</h3>
+                            <p class="card-text">Challenge yourself with daily quizzes and track your progress in mastering mudras.</p>
+                            <a href="pages/quiz.html" class="btn btn-sm btn-outline-primary mt-3">Take Quiz</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title mb-4">About Mudras</h2>
+                    <p class="lead">Mudras are symbolic hand gestures used in Bharatanatyam and other classical Indian dance forms. Each mudra carries deep meaning and tells stories through graceful movements.</p>
+                    <p>With Mudrai, we bridge ancient tradition and modern technology, making it easier for dancers, students, and enthusiasts to learn and practice these beautiful gestures.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">28+</div>
+                            <div class="stat-label">Single Hand Mudras</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24+</div>
+                            <div class="stat-label">Combined Mudras</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">AI</div>
+                            <div class="stat-label">Powered Recognition</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer py-4 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; 2025 Mudrai. Preserving tradition through technology.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="footer-link me-3">About</a>
+                    <a href="#" class="footer-link me-3">Privacy</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+
+    <div class="modal fade" id="chatbotModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mudra Assistant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="chatMessages">
+                    <div class="chat-message bot-message">
+                        <p>Namaste! Ask me anything about Bharatanatyam mudras.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="text" class="form-control" id="chatInput" placeholder="Type your question...">
+                    <button class="btn btn-primary" id="sendChatBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

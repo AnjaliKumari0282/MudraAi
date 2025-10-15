@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Mudra - Mudrai</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <span class="brand-logo">मुद्रै</span>
+                <span class="brand-name">Mudrai</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="upload.html">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">Quiz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="todays_mudra.html">Today's Mudra</a>
+                    </li>
+                    <li class="nav-item" id="favoritesNav" style="display: none;">
+                        <a class="nav-link" href="favorites.html">Favorites</a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link btn-nav-cta" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item" id="userNav" style="display: none;">
+                        <a class="nav-link" href="#" id="logoutBtn">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="page-title text-center mb-4">Upload Mudra Image</h1>
+                    <p class="text-center text-muted mb-5">Upload a clear image of a hand mudra and let our AI identify it for you</p>
+
+                    <div class="card upload-card shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="upload-zone" id="uploadZone">
+                                <input type="file" id="imageInput" accept="image/*" hidden>
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <div class="upload-icon">📤</div>
+                                    <h5>Drop image here or click to browse</h5>
+                                    <p class="text-muted">Supports: JPG, PNG, WebP</p>
+                                </div>
+                                <div class="upload-preview" id="uploadPreview" style="display: none;">
+                                    <img id="previewImage" alt="Preview">
+                                    <button class="btn btn-sm btn-secondary mt-3" id="changeImageBtn">Change Image</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-lg w-100 mt-4" id="predictBtn" disabled>
+                                <span id="predictBtnText">Identify Mudra</span>
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" id="predictSpinner"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card result-card shadow-sm" id="resultCard" style="display: none;">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">Prediction Result</h4>
+                            <div class="result-content">
+                                <div class="result-item">
+                                    <strong>Mudra:</strong>
+                                    <span id="mudraNa me" class="result-value"></span>
+                                </div>
+                                <div class="result-item">
+                                    <strong>Confidence:</strong>
+                                    <span id="confidenceValue" class="result-value"></span>
+                                </div>
+                                <div class="result-item">
+                                    <strong>Meaning:</strong>
+                                    <p id="mudraDescription" class="result-description"></p>
+                                </div>
+                                <button class="btn btn-outline-primary mt-3" id="addToFavoritesBtn">
+                                    ⭐ Add to Favorites
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+
+    <div class="modal fade" id="chatbotModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mudra Assistant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="chatMessages">
+                    <div class="chat-message bot-message">
+                        <p>Namaste! Ask me anything about Bharatanatyam mudras.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="text" class="form-control" id="chatInput" placeholder="Type your question...">
+                    <button class="btn btn-primary" id="sendChatBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/upload.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Mudrai</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <span class="brand-logo">मुद्रै</span>
+                <span class="brand-name">Mudrai</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="upload.html">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="quiz.html">Quiz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="todays_mudra.html">Today's Mudra</a>
+                    </li>
+                    <li class="nav-item" id="favoritesNav" style="display: none;">
+                        <a class="nav-link" href="favorites.html">Favorites</a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link btn-nav-cta" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item" id="userNav" style="display: none;">
+                        <a class="nav-link" href="#" id="logoutBtn">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="page-title text-center mb-4">Daily Mudra Quiz</h1>
+                    <p class="text-center text-muted mb-5">Test your knowledge of Bharatanatyam mudras</p>
+
+                    <div id="quizLoading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Loading today's quiz...</p>
+                    </div>
+
+                    <div id="quizContainer" class="card quiz-card shadow-sm" style="display: none;">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4" id="quizQuestion"></h4>
+                            <form id="quizForm">
+                                <div class="quiz-options" id="quizOptions"></div>
+                                <button type="submit" class="btn btn-primary w-100 mt-4">
+                                    <span id="submitBtnText">Submit Answer</span>
+                                    <span class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="quizResult" class="card result-card shadow-sm mt-4" style="display: none;">
+                        <div class="card-body p-4 text-center">
+                            <div class="result-icon mb-3" id="resultIcon"></div>
+                            <h4 id="resultTitle"></h4>
+                            <p id="resultMessage" class="text-muted mb-4"></p>
+                            <button class="btn btn-outline-primary" onclick="location.reload()">Try Another Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+
+    <div class="modal fade" id="chatbotModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mudra Assistant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="chatMessages">
+                    <div class="chat-message bot-message">
+                        <p>Namaste! Ask me anything about Bharatanatyam mudras.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="text" class="form-control" id="chatInput" placeholder="Type your question...">
+                    <button class="btn btn-primary" id="sendChatBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
